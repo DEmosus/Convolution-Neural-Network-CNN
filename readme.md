@@ -24,59 +24,59 @@ We solve a **multi-class image classification** problem.
 
 ### Dataset Shapes (After Preprocessing)
 
-\[
+$$
 X\_{train} \in \mathbb{R}^{1080 \times 64 \times 64 \times 3}
-\]
+$$
 
-\[
+$$
 Y\_{train} \in \mathbb{R}^{1080 \times 6}
-\]
+$$
 
-\[
+$$
 X\_{test} \in \mathbb{R}^{120 \times 64 \times 64 \times 3}
-\]
+$$
 
-\[
+$$
 Y\_{test} \in \mathbb{R}^{120 \times 6}
-\]
+$$
 
 ### Preprocessing Steps
 
 1. Normalize images:
 
-\[
+$$
 X = \frac{X}{255}
-\]
+$$
 
 2. One-hot encode labels:
 
-\[
+$$
 Y \in \{0,1\}^{6}
-\]
+$$
 
 ---
 
 # 🧠 CNN Architecture (TF2 Version)
 
-\[
+$$
 \textbf{CONV2D} \rightarrow \textbf{ReLU} \rightarrow \textbf{MAXPOOL}
-\]
+$$
 
-\[
+$$
 \rightarrow
-\]
+$$
 
-\[
+$$
 \textbf{CONV2D} \rightarrow \textbf{ReLU} \rightarrow \textbf{MAXPOOL}
-\]
+$$
 
-\[
+$$
 \rightarrow
-\]
+$$
 
-\[
+$$
 \textbf{FLATTEN} \rightarrow \textbf{FULLY CONNECTED (6 logits)}
-\]
+$$
 
 ---
 
@@ -88,33 +88,33 @@ Y \in \{0,1\}^{6}
 
 Convolution operation:
 
-\[
+$$
 Z = W \* X
-\]
+$$
 
 Where:
 
-- \(W\) = filter tensor
-- \(X\) = input image batch
+- $(W)$ = filter tensor
+- $(X)$ = input image batch
 - Output depth = number of filters
 
 ### Filter Shapes Used
 
-\[
+$$
 W1 = [4,4,3,8]
-\]
+$$
 
-\[
+$$
 W2 = [2,2,8,16]
-\]
+$$
 
 ---
 
 ## 2️⃣ ReLU Activation
 
-\[
+$$
 ReLU(x) = \max(0,x)
-\]
+$$
 
 - Introduces non-linearity
 - Prevents vanishing gradients
@@ -143,9 +143,9 @@ Benefits:
 
 Transforms:
 
-\[
+$$
 (m,h,w,c) \rightarrow (m, h \cdot w \cdot c)
-\]
+$$
 
 Required before dense layer.
 
@@ -155,15 +155,15 @@ Required before dense layer.
 
 Linear transformation:
 
-\[
+$$
 Z^{[3]} = W^{[3]}F + b^{[3]}
-\]
+$$
 
 Output:
 
-\[
+$$
 (m,6)
-\]
+$$
 
 ⚠️ These are **logits**, not probabilities.
 
@@ -173,21 +173,21 @@ Output:
 
 Softmax:
 
-\[
+$$
 \hat{y}\_i = \frac{e^{z_i}}{\sum_j e^{z_j}}
-\]
+$$
 
 Cross entropy:
 
-\[
+$$
 Loss = -\sum y_i \log(\hat{y}\_i)
-\]
+$$
 
 Final cost:
 
-\[
+$$
 J = \frac{1}{m}\sum Loss^{(i)}
-\]
+$$
 
 TensorFlow 2 implementation:
 
@@ -208,9 +208,9 @@ We use:
 
 Update rule:
 
-\[
+$$
 \theta = \theta - \alpha \frac{m_t}{\sqrt{v_t} + \epsilon}
-\]
+$$
 
 Advantages:
 
@@ -261,21 +261,21 @@ For each epoch:
 
 Predictions:
 
-\[
+$$
 \hat{y} = argmax(Z, axis=1)
-\]
+$$
 
 True labels:
 
-\[
+$$
 y = argmax(Y, axis=1)
-\]
+$$
 
 Accuracy:
 
-\[
+$$
 Accuracy = \frac{1}{m}\sum 1(\hat{y} = y)
-\]
+$$
 
 ---
 
